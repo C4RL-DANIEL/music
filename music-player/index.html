@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="player-container">
+        <div class="album-art">
+            <img id="albumImage" src="assets/album1.jpg" alt="Album Art">
+        </div>
+        <div class="song-info">
+            <h2 id="songTitle">Neon Nights</h2>
+            <h3 id="songArtist">Future Beats</h3>
+        </div>
+        <audio id="audioPlayer"></audio>
+        <div class="controls">
+            <button id="prevBtn">❮</button>
+            <button id="playPauseBtn">▶</button>
+            <button id="nextBtn">❯</button>
+        </div>
+        <input type="range" id="progress" value="0" min="0" max="100">
+        <div id="lyricsText" class="lyrics"></div>
+    </div>
+    <script src="src/script.js"></script>
+</body>
+</html>

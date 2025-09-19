@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple Music Clone - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <a href="index.html" class="active">Listen Now</a>
+  <a href="browse.html">Browse</a>
+  <a href="library.html">Library</a>
+</nav>
+
+<!-- Home Content -->
+<main class="page-content">
+  <h1>Listen Now</h1>
+  <div class="card-grid">
+    <div class="card">
+      <img src="assets/album1.jpg" alt="Album 1">
+      <p>Neon Nights</p>
+    </div>
+    <div class="card">
+      <img src="assets/album2.jpg" alt="Album 2">
+      <p>Cyber Dreams</p>
+    </div>
+    <!-- Repeat cards for multiple albums -->
+  </div>
+</main>
+
+<!-- Music Player (fixed bottom) -->
+<div id="player-container" class="player-container">
+  <div class="album-art"><img id="albumImage" src="assets/album1.jpg"></div>
+  <div class="song-info"><h2 id="songTitle">Song Title</h2><h3 id="songArtist">Artist Name</h3></div>
+  <div class="controls">
+    <button id="prevBtn">⏮</button>
+    <button id="playPauseBtn">▶</button>
+    <button id="nextBtn">⏭</button>
+  </div>
+  <input type="range" id="progress" value="0" max="100" step="0.1">
+  <div class="lyrics"><pre id="lyricsText">Loading lyrics...</pre></div>
+</div>
+
+<audio id="audioPlayer" preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
