@@ -3,48 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apple Music Clone - Home</title>
+<title>Apple Music Clone</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.2/color-thief.umd.js"></script>
 </head>
 <body>
 
+<!-- Particle Canvas -->
+<canvas id="particleCanvas"></canvas>
+
 <!-- Top Navigation -->
-<nav class="top-nav">
-  <a href="index.html" class="active">Listen Now</a>
-  <a href="browse.html">Browse</a>
-  <a href="library.html">Library</a>
-</nav>
+<div class="top-nav">
+  <a href="#" data-page="home" class="active">Home</a>
+  <a href="#" data-page="browse">Browse</a>
+  <a href="#" data-page="library">Library</a>
+</div>
 
-<!-- Home Content -->
-<main class="page-content">
-  <h1>Listen Now</h1>
-  <div class="card-grid">
-    <div class="card">
-      <img src="assets/album1.jpg" alt="Album 1">
-      <p>Neon Nights</p>
+<!-- Pages -->
+<div class="pages">
+  <div id="home" class="page active">
+    <h1>Recommended Albums</h1>
+    <div class="card-grid">
+      <div class="card" data-song="0"><img src="assets/album1.jpg"><p>Neon Nights</p></div>
+      <div class="card" data-song="1"><img src="assets/album2.jpg"><p>Cyber Dreams</p></div>
     </div>
-    <div class="card">
-      <img src="assets/album2.jpg" alt="Album 2">
-      <p>Cyber Dreams</p>
-    </div>
-    <!-- Repeat cards for multiple albums -->
   </div>
-</main>
+  <div id="browse" class="page">
+    <h1>Browse Genres</h1>
+    <div class="card-grid">
+      <div class="card"><img src="assets/album1.jpg"><p>Pop</p></div>
+      <div class="card"><img src="assets/album2.jpg"><p>Electronic</p></div>
+    </div>
+  </div>
+  <div id="library" class="page">
+    <h1>Your Library</h1>
+    <div class="card-grid">
+      <div class="card"><img src="assets/album1.jpg"><p>Favorites</p></div>
+      <div class="card"><img src="assets/album2.jpg"><p>Recently Played</p></div>
+    </div>
+  </div>
+</div>
 
-<!-- Music Player (fixed bottom) -->
-<div id="player-container" class="player-container">
+<!-- Music Player -->
+<div class="player-container">
   <div class="album-art"><img id="albumImage" src="assets/album1.jpg"></div>
-  <div class="song-info"><h2 id="songTitle">Song Title</h2><h3 id="songArtist">Artist Name</h3></div>
+  <div class="song-info">
+    <h2 id="songTitle">Neon Nights</h2>
+    <h3 id="songArtist">Future Beats</h3>
+  </div>
   <div class="controls">
     <button id="prevBtn">⏮</button>
     <button id="playPauseBtn">▶</button>
     <button id="nextBtn">⏭</button>
   </div>
-  <input type="range" id="progress" value="0" max="100" step="0.1">
-  <div class="lyrics"><pre id="lyricsText">Loading lyrics...</pre></div>
+  <input type="range" id="progress" value="0">
+  <div class="lyrics" id="lyricsText"></div>
 </div>
 
-<audio id="audioPlayer" preload="auto"></audio>
+<audio id="audioPlayer"></audio>
+
 <script src="script.js"></script>
 </body>
 </html>
